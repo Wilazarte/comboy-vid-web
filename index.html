@@ -385,6 +385,29 @@ html{scroll-behavior:smooth}
 /* RESPONSIVE · respaldo para navegadores antiguos (sin aspect-ratio) y sin scroll horizontal */
 @supports not (aspect-ratio:1/1){#inicio{height:0;padding-top:58.676%}}
 body{overflow-x:clip}
+/* DÍA DEL MINERO (TEMPORAL, se retira solo el 08/12/2026): portada dividida en 2 mitades */
+#portada-minero.minero-on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#1E293B;overflow:hidden}
+#portada-minero.minero-on #inicio{align-self:center}
+#dia-minero{display:none}
+.minero-on #dia-minero{display:flex;align-items:center;gap:clamp(14px,2vw,32px);padding:clamp(14px,1.6vw,28px);background:#1E293B;color:#fff;border-left:6px solid #B91C1C;min-height:0;overflow:hidden}
+#dia-minero .dm-img{height:calc(29.3vw - 2*clamp(14px,1.6vw,28px));width:auto;aspect-ratio:4/5;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.35);background:#fff;flex:none}
+#dia-minero .dm-texto{flex:1;min-width:0}
+#dia-minero .dm-fecha{display:block;color:#F87171;letter-spacing:.25em;text-transform:uppercase;font-size:clamp(11px,.85vw,15px)}
+#dia-minero .dm-titulo{font-size:clamp(20px,2.1vw,38px);line-height:1.15;margin:.35em 0 .5em;color:#fff}
+#dia-minero .dm-titulo span{color:#F87171}
+#dia-minero p{font-size:clamp(12px,.95vw,17px);line-height:1.55;color:#E2E8F0;margin:0 0 .7em}
+#dia-minero .dm-firma{font-style:italic;color:#CBD5E1}
+#dia-minero .dm-btn{display:inline-flex;align-items:center;gap:.5em;margin-top:.4em;background:#2563EB;color:#fff;border-radius:8px;padding:.6em 1.1em;font-size:clamp(12px,.9vw,16px);text-decoration:none;box-shadow:0 6px 18px rgba(37,99,235,.35)}
+#dia-minero .dm-btn:hover{filter:brightness(1.1)}
+@media (max-width:900px){
+  #portada-minero.minero-on{grid-template-columns:minmax(0,1fr)}
+  .minero-on #dia-minero{flex-direction:column;text-align:center;border-left:0;border-top:6px solid #B91C1C;padding:24px 18px 28px}
+  #dia-minero .dm-img{height:auto;width:100%;max-width:420px}
+  #dia-minero .dm-titulo{font-size:28px}
+  #dia-minero p{font-size:15px}
+  #dia-minero .dm-btn{font-size:15px}
+}
+
 /* FONDOS INTERCALADOS · claro #E8EEF4 / blanco (sin tocar #inicio) */
 #nosotros.slide, #catalogo.slide, #sucursales.slide{background:#E8EEF4 !important}
 #equipos.slide, #galeria.slide, #contacto.slide{background:#FFFFFF !important}
@@ -532,6 +555,10 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
 <main id="deck">
 
 <!-- ===================== 2. HERO ===================== -->
+<!-- DÍA DEL MINERO (TEMPORAL): portada dividida en 2 mitades. Se retira sola el 08/12/2026 00:00 hora Perú
+     (script justo después de este bloque). Después de esa fecha se puede borrar: el div #portada-minero
+     (dejando solo la section #inicio), el aside #dia-minero, el script "DÍA DEL MINERO" y el CSS "DÍA DEL MINERO". -->
+<div id="portada-minero" class="minero-on">
 <section id="inicio" class="relative w-full overflow-hidden bg-black" style="aspect-ratio:1994/1170">
   <!-- Portada: imagen de ejemplo de Williams como fondo único (public/images/hero-final.jpg) -->
   <picture>
@@ -554,6 +581,27 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
   <a href="#galeria" aria-label="Fabricación" class="absolute rounded-lg" style="left:51.53%;top:82.55%;width:20.75%;height:14.62%"></a>
   <a href="#contacto" aria-label="Soporte" class="absolute rounded-lg" style="left:75.62%;top:82.55%;width:21%;height:14.62%"></a>
 </section>
+<aside id="dia-minero" aria-label="Saludo por el Día del Minero, 5 de diciembre">
+  <img src="public/images/temporal/dia-del-minero-2026.webp" width="1080" height="1350" class="dm-img" alt="¡Feliz Día del Minero! 5 de diciembre. Gracias por tu esfuerzo, tu sacrificio y tu compromiso con el desarrollo del Perú. Equipo Comercial COMBOY VID">
+  <div class="dm-texto">
+    <span class="dm-fecha">5 de diciembre</span>
+    <h2 class="dm-titulo">¡Feliz Día del <span>Minero</span>!</h2>
+    <p>Hoy rendimos homenaje a los hombres y mujeres que, desde el socavón hasta el tajo, sostienen con su trabajo el desarrollo del Perú.</p>
+    <p class="dm-firma">En COMBOY VID fabricamos equipos para que cada jornada en la mina sea más segura y productiva. ¡Gracias por tanto!</p>
+    <a href="#equipos" class="dm-btn">Conoce nuestros equipos <span aria-hidden="true">→</span></a>
+  </div>
+</aside>
+</div>
+<script>
+// DÍA DEL MINERO: retira el saludo y vuelve la portada a la normalidad el 08/12/2026 00:00 hora Perú
+(function(){
+  var fin=new Date("2026-12-08T00:00:00-05:00").getTime();
+  function quitar(){var w=document.getElementById("portada-minero"),a=document.getElementById("dia-minero");
+    if(a)a.style.display="none"; if(w)w.className="";}
+  var falta=fin-Date.now();
+  if(falta<=0) quitar(); else if(falta<2147483647) setTimeout(quitar,falta);
+})();
+</script>
 
 <!-- ===================== 3. NOSOTROS ===================== -->
 <section id="nosotros" class="slide bg-white" data-title="Nosotros">
@@ -1475,7 +1523,7 @@ $('#libroBtn').href = CONFIG.libroReclamaciones;
    - Scroll spy: subraya en rojo el ítem del menú de la sección visible
    - La URL se actualiza con el id de la sección (sin recargar)
    ========================================================= */
-const slides = $$('#deck > .slide, #deck > #inicio');
+const slides = $$('#deck > .slide, #inicio');
 const header = $('#header');
 let current = -1;
 
