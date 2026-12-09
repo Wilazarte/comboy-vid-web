@@ -19,6 +19,9 @@ $CIERRES = [
     'Asistente Administrativo(a)' => '2026-11-04 12:00',
     'Mecánico de motos cargueras' => '2026-11-09 23:59',
     'Administrador(a) de tienda – Secocha' => '2026-11-09 23:59',
+    'Ayudante de taller' => '2026-12-12 23:59',
+    'Asistente de almacén' => '2026-12-15 23:59',
+    'Asistente de ventas' => '2026-12-15 23:59',
 ];
 // Exportación del banco de empleos (para subir los CV a Google Drive).
 // El ZIP sale CIFRADO con esta llave pública: solo quien tiene la llave privada puede abrirlo.
