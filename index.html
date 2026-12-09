@@ -16,7 +16,7 @@
 <meta property="og:description" content="Innovación que impulsa la mineria. Remolcadores y coches mineras con entrega en 7 días.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
-<meta property="og:image" content="https://www.comboyvid.com/public/images/hero-final.jpg">
+<meta property="og:image" content="https://www.comboyvid.com/public/images/portada-equipos.jpg">
 <meta name="theme-color" content="#141F2C">
 
 <!-- Favicon / ícono que muestra Google en los resultados (archivos en la raíz del sitio) -->
@@ -365,11 +365,21 @@ html{scroll-behavior:smooth}
 #mainbar .btn[data-wa], #mobileMenu .btn[data-wa], .btn[data-add]{
   background-color:#2563EB !important;background-image:none !important;border-color:#2563EB !important;color:#fff !important}
 .btn:hover, .btn-primary:hover, button[type="submit"]:hover, button.bg-cvred:hover, #floatCatalog:hover{background-color:#2563EB !important;filter:brightness(1.1)}
-/* Portada: botones HTML azules encima de los botones dibujados en la imagen */
-#inicio{container-type:inline-size}
-#inicio .hero-btn-azul{display:flex;align-items:center;justify-content:center;gap:.5em;margin:-2px;padding:2px;box-sizing:content-box;
+/* PORTADA (09/12/2026): foto de equipos 1920x800 centrada y anclada arriba, botones centrados arriba */
+#inicio{container-type:inline-size;aspect-ratio:1920/800;background:#1E293B !important}
+#inicio .hero-foto{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+#inicio .hero-acciones{position:absolute;left:50%;top:7%;transform:translateX(-50%);display:flex;gap:1.2cqw;z-index:4}
+#inicio .hero-btn-azul{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.85em 1.6em;border-radius:8px;
   background:#2563EB;color:#fff !important;font-size:1.15vw;font-size:1.15cqw;font-weight:700 !important;letter-spacing:.01em;white-space:nowrap;
   box-shadow:0 6px 18px rgba(37,99,235,.4);transition:filter .2s}
+#inicio .hero-zona{position:absolute;border-radius:12px}
+#inicio .hero-zona:focus-visible{outline:3px solid #2563EB}
+@media (max-width:640px){
+  #inicio{aspect-ratio:auto}
+  #inicio .hero-foto{position:static;height:auto;aspect-ratio:1920/800}
+  #inicio .hero-acciones{position:relative;transform:none;left:auto;top:auto;justify-content:center;gap:10px;padding:12px;background:#1E293B}
+  #inicio .hero-btn-azul{font-size:13px;padding:.75em 1em;flex:1;max-width:220px}
+}
 #inicio .hero-btn-azul:hover{filter:brightness(1.1)}
 /* BARRA EXPOMAPE · cuenta regresiva sobre la portada */
 #countdown-expomape{position:absolute;left:50%;transform:translateX(-50%);bottom:19.2%;white-space:nowrap;z-index:5;max-width:93%;display:inline-flex;align-items:center;gap:.6em;
@@ -383,30 +393,8 @@ html{scroll-behavior:smooth}
 #loader{animation:cvLoaderFailsafe .01s linear 4s forwards}
 @keyframes cvLoaderFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 /* RESPONSIVE · respaldo para navegadores antiguos (sin aspect-ratio) y sin scroll horizontal */
-@supports not (aspect-ratio:1/1){#inicio{height:0;padding-top:58.676%}}
+@supports not (aspect-ratio:1/1){@media (min-width:641px){#inicio{height:0;padding-top:41.667%}}}
 body{overflow-x:clip}
-/* DÍA DEL MINERO (TEMPORAL, se retira solo el 08/12/2026): portada dividida en 2 mitades */
-#portada-minero.minero-on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#1E293B;overflow:hidden}
-#portada-minero.minero-on #inicio{align-self:center}
-#dia-minero{display:none}
-.minero-on #dia-minero{display:flex;align-items:center;gap:clamp(14px,2vw,32px);padding:clamp(14px,1.6vw,28px);background:#1E293B;color:#fff;border-left:6px solid #B91C1C;min-height:0;overflow:hidden}
-#dia-minero .dm-img{height:calc(29.3vw - 2*clamp(14px,1.6vw,28px));width:auto;aspect-ratio:4/5;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.35);background:#fff;flex:none}
-#dia-minero .dm-texto{flex:1;min-width:0}
-#dia-minero .dm-fecha{display:block;color:#F87171;letter-spacing:.25em;text-transform:uppercase;font-size:clamp(11px,.85vw,15px)}
-#dia-minero .dm-titulo{font-size:clamp(20px,2.1vw,38px);line-height:1.15;margin:.35em 0 .5em;color:#fff}
-#dia-minero .dm-titulo span{color:#F87171}
-#dia-minero p{font-size:clamp(12px,.95vw,17px);line-height:1.55;color:#E2E8F0;margin:0 0 .7em}
-#dia-minero .dm-firma{font-style:italic;color:#CBD5E1}
-#dia-minero .dm-btn{display:inline-flex;align-items:center;gap:.5em;margin-top:.4em;background:#2563EB;color:#fff;border-radius:8px;padding:.6em 1.1em;font-size:clamp(12px,.9vw,16px);text-decoration:none;box-shadow:0 6px 18px rgba(37,99,235,.35)}
-#dia-minero .dm-btn:hover{filter:brightness(1.1)}
-@media (max-width:900px){
-  #portada-minero.minero-on{grid-template-columns:minmax(0,1fr)}
-  .minero-on #dia-minero{flex-direction:column;text-align:center;border-left:0;border-top:6px solid #B91C1C;padding:24px 18px 28px}
-  #dia-minero .dm-img{height:auto;width:100%;max-width:420px}
-  #dia-minero .dm-titulo{font-size:28px}
-  #dia-minero p{font-size:15px}
-  #dia-minero .dm-btn{font-size:15px}
-}
 
 /* FONDOS INTERCALADOS · claro #E8EEF4 / blanco (sin tocar #inicio) */
 #nosotros.slide, #catalogo.slide, #sucursales.slide{background:#E8EEF4 !important}
@@ -555,53 +543,25 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
 <main id="deck">
 
 <!-- ===================== 2. HERO ===================== -->
-<!-- DÍA DEL MINERO (TEMPORAL): portada dividida en 2 mitades. Se retira sola el 08/12/2026 00:00 hora Perú
-     (script justo después de este bloque). Después de esa fecha se puede borrar: el div #portada-minero
-     (dejando solo la section #inicio), el aside #dia-minero, el script "DÍA DEL MINERO" y el CSS "DÍA DEL MINERO". -->
-<div id="portada-minero" class="minero-on">
-<section id="inicio" class="relative w-full overflow-hidden bg-black" style="aspect-ratio:1994/1170">
-  <!-- Portada: imagen de ejemplo de Williams como fondo único (public/images/hero-final.jpg) -->
+<section id="inicio" class="relative w-full overflow-hidden">
+  <!-- Portada: foto de equipos de Williams (remolcador eléctrico, coche minero, remolcador minero), 1920x800,
+       centrada y anclada arriba (object-position: center top). Para cambiarla: reemplaza public/images/portada-equipos*.webp/.jpg -->
   <picture>
-    <source srcset="public/images/hero-final.webp" type="image/webp">
-    <img src="public/images/hero-final.jpg" width="1994" height="1170" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" alt="Comboy Vid: soluciones mineras. Remolcador minero con volante, faro LED y guardafango amarillo en una mina subterránea">
+    <source type="image/webp" srcset="public/images/portada-equipos-1080.webp 1080w, public/images/portada-equipos.webp 1920w" sizes="100vw">
+    <img src="public/images/portada-equipos.jpg" width="1920" height="800" fetchpriority="high" class="hero-foto" alt="Equipos COMBOY VID fabricados en Arequipa: remolcador eléctrico, coche minero y remolcador minero en una mina de los Andes">
   </picture>
   <h1 class="sr-only"><span class="cv-azul">Comboy Vid:</span> <span class="cv-rojo">soluciones mineras</span></h1>
   <p class="sr-only">Equipos industriales • repuestos y servicios especializados para minería subterránea y superficie</p>
-  <!-- Zonas clicables sobre los botones y las 4 cards de la imagen -->
-  <a href="#catalogo" class="hero-btn-azul absolute rounded-md" style="left:3.36%;top:52.62%;width:14.12%;height:5.86%">VER CATÁLOGO <span aria-hidden="true">→</span></a>
-  <a href="#contacto" class="hero-btn-azul absolute rounded-md" style="left:18.77%;top:52.62%;width:14.79%;height:5.86%">COTIZAR AHORA <span aria-hidden="true">→</span></a>
-  <a href="expomape/" class="hero-btn-azul hero-btn-expomape absolute rounded-md" style="left:34.18%;top:52.62%;width:14.79%;height:5.86%">VER EXPOMAPE <span aria-hidden="true">→</span></a>
-  <!-- BARRA EXPOMAPE CUENTA REGRESIVA (se oculta sola al terminar la feria, 19/10/2026) -->
-  <a id="countdown-expomape" href="expomape/">
-    <span class="cd-ico" aria-hidden="true">📅</span>
-    <span>EXPOMAPE<span class="cd-largo"> - SANTO TOMÁS CHUMBIVILCAS</span> | FALTAN: <span id="timer">00 DÍAS 00 HORAS 00 MIN</span> | <span class="cd-largo">16 AL 18 DE OCTUBRE - </span>STAND D-2</span>
-  </a>
-  <a href="#equipos" aria-label="Equipos" class="absolute rounded-lg" style="left:3.21%;top:82.55%;width:20.7%;height:14.62%"></a>
-  <a href="#catalogo" aria-label="Repuestos" class="absolute rounded-lg" style="left:27.19%;top:82.55%;width:20.59%;height:14.62%"></a>
-  <a href="#galeria" aria-label="Fabricación" class="absolute rounded-lg" style="left:51.53%;top:82.55%;width:20.75%;height:14.62%"></a>
-  <a href="#contacto" aria-label="Soporte" class="absolute rounded-lg" style="left:75.62%;top:82.55%;width:21%;height:14.62%"></a>
-</section>
-<aside id="dia-minero" aria-label="Saludo por el Día del Minero, 5 de diciembre">
-  <img src="public/images/temporal/dia-del-minero-2026.webp" width="1080" height="1350" class="dm-img" alt="¡Feliz Día del Minero! 5 de diciembre. Gracias por tu esfuerzo, tu sacrificio y tu compromiso con el desarrollo del Perú. Equipo Comercial COMBOY VID">
-  <div class="dm-texto">
-    <span class="dm-fecha">5 de diciembre</span>
-    <h2 class="dm-titulo">¡Feliz Día del <span>Minero</span>!</h2>
-    <p>Hoy rendimos homenaje a los hombres y mujeres que, desde el socavón hasta el tajo, sostienen con su trabajo el desarrollo del Perú.</p>
-    <p class="dm-firma">En COMBOY VID fabricamos equipos para que cada jornada en la mina sea más segura y productiva. ¡Gracias por tanto!</p>
-    <a href="#equipos" class="dm-btn">Conoce nuestros equipos <span aria-hidden="true">→</span></a>
+  <!-- Botones centrados en la parte superior de la foto (en celular pasan debajo de la foto) -->
+  <div class="hero-acciones">
+    <a href="#catalogo" class="hero-btn-azul">VER CATÁLOGO <span aria-hidden="true">→</span></a>
+    <a href="#contacto" class="hero-btn-azul">COTIZAR AHORA <span aria-hidden="true">→</span></a>
   </div>
-</aside>
-</div>
-<script>
-// DÍA DEL MINERO: retira el saludo y vuelve la portada a la normalidad el 08/12/2026 00:00 hora Perú
-(function(){
-  var fin=new Date("2026-12-08T00:00:00-05:00").getTime();
-  function quitar(){var w=document.getElementById("portada-minero"),a=document.getElementById("dia-minero");
-    if(a)a.style.display="none"; if(w)w.className="";}
-  var falta=fin-Date.now();
-  if(falta<=0) quitar(); else if(falta<2147483647) setTimeout(quitar,falta);
-})();
-</script>
+  <!-- Zonas clicables sobre cada equipo de la foto -->
+  <a href="#equipos" aria-label="Ver Remolcador eléctrico" class="hero-zona" style="left:4%;top:38%;width:32%;height:53%"></a>
+  <a href="#equipos" aria-label="Ver Coche minero" class="hero-zona" style="left:41%;top:36%;width:19%;height:55%"></a>
+  <a href="#equipos" aria-label="Ver Remolcador minero" class="hero-zona" style="left:69%;top:33%;width:27%;height:58%"></a>
+</section>
 
 <!-- ===================== 3. NOSOTROS ===================== -->
 <section id="nosotros" class="slide bg-white" data-title="Nosotros">
