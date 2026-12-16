@@ -3,10 +3,9 @@
 declare(strict_types=1);
 if (!defined('PORTAL')) { http_response_code(403); exit; }
 
-function cabecera(string $titulo, string $zona = 'cliente', ?string $quien = null, bool $turnstile = false): void {
+function cabecera(string $titulo, ?string $quien = null, bool $turnstile = false): void {
     cabeceras_seguridad();
-    $base = $zona === 'admin' ? '/clientes/admin/' : '/clientes/';
-    $salir = $base . 'salir.php';
+    $salir = '/clientes/salir.php';
     ?><!DOCTYPE html>
 <html lang="es">
 <head>
@@ -21,10 +20,10 @@ function cabecera(string $titulo, string $zona = 'cliente', ?string $quien = nul
 <script src="/clientes/assets/portal.js?v=1" defer></script>
 <?php if ($turnstile && turnstile_activo()): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
 </head>
-<body class="zona-<?= e($zona) ?>"<?= $quien ? ' data-inactividad="' . ($zona === 'admin' ? 1800 : 900) . '" data-salir="' . e($salir) . '"' : '' ?>>
+<body<?= $quien ? ' data-inactividad="900" data-salir="' . e($salir) . '"' : '' ?>>
 <header class="cab">
-  <a class="logo" href="<?= $quien ? e($base . ($zona === 'admin' ? 'panel.php' : 'panel.php')) : '/' ?>"><span class="l1">COMBOY</span> <span class="l2">VID</span></a>
-  <span class="cab-tit"><?= $zona === 'admin' ? 'Panel interno' : 'Portal de clientes' ?></span>
+  <a class="logo" href="<?= $quien ? '/clientes/panel.php' : '/' ?>"><span class="l1">COMBOY</span> <span class="l2">VID</span></a>
+  <span class="cab-tit">Portal de clientes</span>
   <?php if ($quien): ?>
     <nav class="cab-nav">
       <span class="quien"><?= e($quien) ?></span>
@@ -36,7 +35,6 @@ function cabecera(string $titulo, string $zona = 'cliente', ?string $quien = nul
 </header>
 <main class="contenido">
 <?php
-    if (sms_modo_prueba() && $zona === 'admin') echo '<div class="aviso aviso-warn">SMS en <b>modo prueba</b>: los códigos NO se envían, se guardan en <code>sms-prueba.log</code> de la carpeta privada. Configure Twilio o Infobip en config.php antes de abrir el portal a clientes.</div>';
     if (!empty($_SESSION['_aviso'])) { echo '<div class="aviso aviso-warn">' . e($_SESSION['_aviso']) . '</div>'; unset($_SESSION['_aviso']); }
     if ($f = tomar_flash()) echo '<div class="aviso aviso-' . e($f[0]) . '">' . e($f[1]) . '</div>';
 }
@@ -59,4 +57,12 @@ function no_configurado(): void {
     cabeceras_seguridad();
     echo '<!DOCTYPE html><meta charset="utf-8"><title>Portal en configuración</title><p>El portal de clientes se está configurando. Vuelva pronto o escríbanos al <a href="https://wa.me/51983148798">WhatsApp 983 148 798</a>.</p>';
     exit;
+}
+
+/** "Moto carguera RONCO · 200cc roja" */
+function vehiculo(array $t): string {
+    $a = trim(($t['categoria'] ?? '') . ' ' . ($t['concesionario'] ?? ''));
+    $v = trim((string)($t['vehiculo'] ?? ''));
+    $r = trim($a . ($a !== '' && $v !== '' ? ' · ' : '') . $v);
+    return $r !== '' ? $r : 'Vehículo';
 }

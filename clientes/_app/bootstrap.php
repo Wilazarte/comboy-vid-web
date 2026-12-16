@@ -1,16 +1,16 @@
 <?php
 /**
- * COMBOY VID - Portal de clientes (seguimiento de trámites vehiculares)
+ * COMBOY VID - Portal de clientes (seguimiento TIVe y placas)
  * ---------------------------------------------------------------
- * Núcleo común: configuración, base de datos, sesiones seguras, CSRF,
- * límites de intentos, auditoría y utilidades.
+ * Esta web SOLO MUESTRA. Los trámites, los PDF, el código SMS y la sesión los maneja el
+ * ERP COMBOY (módulo Comercial → Trámites), por su API privada /erp/api/portal.
+ * Aquí no hay base de datos ni documentos: si alguien hackeara este hosting, sin el código
+ * SMS del cliente no podría leer ningún trámite.
  *
  * IMPORTANTE: este archivo es público en GitHub. Aquí NO van claves.
- * Las claves viven en la carpeta privada del hosting (fuera de public_html):
+ * La clave del ERP vive en la carpeta privada del hosting (fuera de public_html):
  *   /home/USUARIO/portal-clientes-comboyvid/config.php
- * Esa carpeta también guarda la base de datos y los PDF de los clientes.
  */
-
 declare(strict_types=1);
 
 if (!defined('PORTAL')) { http_response_code(403); exit; }
@@ -41,7 +41,7 @@ function cfg(string $clave, $defecto = null) {
 }
 
 function portal_configurado(): bool {
-    return is_file(carpeta_privada() . '/config.php') && (string)cfg('pepper', '') !== '';
+    return strlen((string)cfg('erp_api_key', '')) >= 32;
 }
 
 // ------------------------------------------------------------------
@@ -96,53 +96,6 @@ function ip_cliente(): string {
     return $ip;
 }
 function agente(): string { return substr(preg_replace('/[^\x20-\x7E]/', '', $_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 200); }
-
-// ------------------------------------------------------------------
-// Base de datos (SQLite en la carpeta privada)
-// ------------------------------------------------------------------
-function db(): PDO {
-    static $pdo = null;
-    if ($pdo) return $pdo;
-    $dir = carpeta_privada();
-    if (!is_dir($dir) && !@mkdir($dir, 0750, true)) throw new RuntimeException('No se pudo crear la carpeta privada.');
-    $nuevo = !is_file("$dir/portal.sqlite");
-    $pdo = new PDO("sqlite:$dir/portal.sqlite", null, null, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ]);
-    $pdo->exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
-    if ($nuevo) @chmod("$dir/portal.sqlite", 0640);
-    require_once __DIR__ . '/esquema.php';
-    crear_esquema($pdo);
-    return $pdo;
-}
-function q(string $sql, array $p = []): PDOStatement { $s = db()->prepare($sql); $s->execute($p); return $s; }
-function uno(string $sql, array $p = []): ?array { $r = q($sql, $p)->fetch(); return $r ?: null; }
-function todos(string $sql, array $p = []): array { return q($sql, $p)->fetchAll(); }
-function ahora(): string { return date('Y-m-d H:i:s'); }
-
-// ------------------------------------------------------------------
-// Auditoría: quién hizo qué, cuándo y desde dónde
-// ------------------------------------------------------------------
-function auditar(string $actor, string $accion, string $detalle = ''): void {
-    try {
-        q('INSERT INTO auditoria (fecha, actor, accion, detalle, ip, agente) VALUES (?,?,?,?,?,?)',
-          [ahora(), $actor, $accion, mb_substr($detalle, 0, 500), ip_cliente(), agente()]);
-    } catch (Throwable $e) { error_log('COMBOY portal auditoria: ' . $e->getMessage()); }
-}
-
-// ------------------------------------------------------------------
-// Límites de intentos (anti fuerza bruta y anti gasto de SMS)
-// ------------------------------------------------------------------
-function limite_contar(string $clave, int $segundos): int {
-    return (int)uno('SELECT COUNT(*) n FROM limites WHERE clave = ? AND ts > ?', [$clave, time() - $segundos])['n'];
-}
-function limite_sumar(string $clave): void {
-    q('INSERT INTO limites (clave, ts) VALUES (?, ?)', [$clave, time()]);
-    if (random_int(1, 50) === 1) q('DELETE FROM limites WHERE ts < ?', [time() - 86400 * 2]);
-}
-function limite_excedido(string $clave, int $max, int $segundos): bool { return limite_contar($clave, $segundos) >= $max; }
-function clave_limite(string $tipo, string $valor): string { return $tipo . ':' . hash_hmac('sha256', $valor, (string)cfg('pepper', 'x')); }
 
 // ------------------------------------------------------------------
 // Sesiones seguras
@@ -214,90 +167,43 @@ function redirigir(string $url): void { header('Location: ' . $url, true, 303); 
 function flash(string $msg, string $tipo = 'ok'): void { $_SESSION['_flash'] = [$tipo, $msg]; }
 function tomar_flash(): ?array { $f = $_SESSION['_flash'] ?? null; unset($_SESSION['_flash']); return $f; }
 
-function dni_valido(string $d): bool { return (bool)preg_match('/^\d{8}$/', $d); }
-function celular_normalizado(string $c): ?string {
-    $c = preg_replace('/\D/', '', $c);
-    if (strlen($c) === 11 && str_starts_with($c, '51')) $c = substr($c, 2);
-    return preg_match('/^9\d{8}$/', $c) ? $c : null;
+// ------------------------------------------------------------------
+// API del ERP (servidor a servidor, con la clave privada de config.php)
+// ------------------------------------------------------------------
+/**
+ * Llama a POST {erp_url}/erp/api/portal/{accion}. Devuelve [código HTTP, datos JSON o binario, content-type].
+ */
+function erp_api(string $accion, array $datos): array {
+    $url = rtrim((string)cfg('erp_url', 'https://erp.comboyvid.com'), '/') . '/erp/api/portal/' . rawurlencode($accion);
+    $datos['ip'] = ip_cliente();
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode($datos),
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Accept: application/json, application/pdf', 'Authorization: Bearer ' . cfg('erp_api_key', '')],
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25, CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_FOLLOWLOCATION => false,
+    ]);
+    $cuerpo = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $tipo = (string)curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
+    if ($cuerpo === false) error_log('COMBOY portal ERP: ' . curl_error($ch));
+    curl_close($ch);
+    if ($cuerpo === false || $code === 0) return [0, ['ok' => false, 'error' => 'No pudimos conectar con el sistema. Intente en unos minutos.'], ''];
+    if (str_starts_with($tipo, 'application/pdf')) return [$code, $cuerpo, $tipo];
+    $j = json_decode((string)$cuerpo, true);
+    if (!is_array($j)) $j = ['ok' => false, 'error' => 'Respuesta no válida del sistema. Intente en unos minutos.'];
+    if ($code === 401 && empty($j['salir']) && empty($j['nuevo']) && empty($j['restantes'])) error_log('COMBOY portal: el ERP rechazó la clave (erp_api_key).');
+    return [$code, $j, $tipo];
 }
-function celular_mascara(string $c): string { return '*** *** ' . substr($c, -3); }
+
+function dni_valido(string $d): bool { return (bool)preg_match('/^\d{8}$/', $d); }
 function dni_mascara(string $d): string { return substr($d, 0, 2) . '****' . substr($d, -2); }
-function placa_normalizada(string $p): string { return strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $p)); }
 
 function fecha_bonita(?string $f): string {
     if (!$f) return '—';
     $t = strtotime($f);
+    if ($t === false) return '—';
     $m = ['', 'ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'];
     return date('d', $t) . ' ' . $m[(int)date('n', $t)] . ' ' . date('Y, g:i a', $t);
-}
-
-// ------------------------------------------------------------------
-// Catálogo de trámites y estados (se puede ampliar: reclamos, pedidos...)
-// ------------------------------------------------------------------
-function tipos_tramite(): array {
-    return [
-        'tarjeta' => [
-            'nombre' => 'Tarjeta de Identificación Vehicular electrónica (TIVe)',
-            'corto'  => 'SEGUIMIENTO TIVE',
-            'estados' => [
-                'recibido'   => ['Documentos recibidos', 'Recibimos su expediente y lo estamos revisando.'],
-                'presentado' => ['Presentado en SUNARP', 'El título fue presentado en SUNARP para su inscripción.'],
-                'observado'  => ['Observado', 'SUNARP pidió una corrección. Nuestro equipo lo está subsanando.'],
-                'inscrito'   => ['Inscrito', 'La inscripción fue aprobada por SUNARP.'],
-                'listo'      => ['Tarjeta lista', 'Su tarjeta está lista. Ya puede descargarla en este portal.'],
-                'entregado'  => ['Entregado', 'Trámite concluido.'],
-            ],
-        ],
-        'placa' => [
-            'nombre' => 'Placa única nacional de rodaje',
-            'corto'  => 'SEGUIMIENTO PLACAS',
-            'estados' => [
-                'solicitada'  => ['Placa solicitada', 'Solicitamos la placa a la entidad autorizada.'],
-                'fabricacion' => ['En fabricación', 'La placa se está fabricando.'],
-                'observado'   => ['Observado', 'Hay una observación. Nuestro equipo la está resolviendo.'],
-                'lista'       => ['Lista para recojo', 'Su placa está lista para recoger o enviar.'],
-                'entregada'   => ['Entregada', 'Trámite concluido.'],
-            ],
-        ],
-    ];
-}
-function estado_info(string $tipo, string $estado): array {
-    $t = tipos_tramite()[$tipo] ?? null;
-    return $t['estados'][$estado] ?? [$estado, ''];
-}
-function estado_progreso(string $tipo, string $estado): int {
-    $ks = array_values(array_filter(array_keys(tipos_tramite()[$tipo]['estados'] ?? []), fn($k) => $k !== 'observado'));
-    $i = array_search($estado, $ks, true);
-    if ($estado === 'observado') return 40;
-    return $i === false ? 0 : (int)round(($i + 1) / count($ks) * 100);
-}
-/** Tipos de vehículo que tramitamos (de cualquier concesionario). */
-function categorias_vehiculo(): array {
-    return ['lineal' => 'Moto lineal', 'cuatrimoto' => 'Cuatrimoto', 'carguera' => 'Moto carguera', 'otro' => 'Otro vehículo'];
-}
-/** Concesionarios / marcas sugeridos (el equipo puede escribir cualquier otro). */
-function marcas_sugeridas(): array { return ['RONCO', 'ASYA', 'KATERS', 'COMBOY VID']; }
-/** Descripción del vehículo: "Moto carguera RONCO · modelo 200cc roja". */
-function vehiculo_texto(array $t): string {
-    $cat = categorias_vehiculo()[$t['categoria'] ?? ''] ?? '';
-    $a = trim($cat . ' ' . ($t['marca'] ?? ''));
-    $v = trim((string)($t['vehiculo'] ?? ''));
-    $r = trim($a . ($a !== '' && $v !== '' ? ' · ' : '') . $v);
-    return $r !== '' ? $r : 'Vehículo';
-}
-function tipos_documento(): array {
-    return [
-        'tarjeta'    => 'Tarjeta de propiedad (TIVe)',
-        'constancia' => 'Constancia / esquela SUNARP',
-        'placa'      => 'Constancia de placa',
-        'otro'       => 'Otro documento',
-    ];
-}
-
-// ------------------------------------------------------------------
-// Rutas de documentos (siempre en la carpeta privada, nunca en public_html)
-// ------------------------------------------------------------------
-function ruta_documento(string $archivo): string {
-    if (!preg_match('/^\d{4}\/\d{2}\/[a-f0-9]{40}\.pdf$/', $archivo)) throw new RuntimeException('Ruta no válida');
-    return carpeta_privada() . '/documentos/' . $archivo;
 }

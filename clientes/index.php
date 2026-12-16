@@ -1,51 +1,33 @@
 <?php
-/** Paso 1: el cliente escribe su DNI y le enviamos un código de un solo uso por SMS. */
+/** Paso 1: el cliente escribe su DNI y el ERP le envía un código de un solo uso por SMS. */
 declare(strict_types=1);
 require __DIR__ . '/_app/cliente.php';
 
 if (cliente_actual()) redirigir('/clientes/panel.php');
 $error = '';
+if (!empty($_GET['vencida'])) $error = 'Su sesión se cerró por seguridad. Ingrese nuevamente.';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     csrf_verificar();
     $dni = preg_replace('/\D/', '', post('dni', 20));
-    $ip = ip_cliente();
-    $kIp = clave_limite('ip-sms', $ip);
-    $kDni = clave_limite('dni-sms', $dni);
-
     if (!dni_valido($dni)) {
         $error = 'Ingrese un DNI válido de 8 dígitos.';
     } elseif (!empty($_POST['web'])) {                       // campo trampa para bots
         $error = 'No se pudo procesar la solicitud.';
-    } elseif (limite_excedido($kIp, 10, 3600)) {
-        $error = 'Demasiadas solicitudes desde su conexión. Intente en 1 hora.';
-        auditar('anonimo', 'limite_ip_sms', $ip);
-    } elseif (limite_excedido($kDni, 3, 3600) || limite_excedido($kDni, 6, 86400)) {
-        $error = 'Ya se enviaron varios códigos a este DNI. Espere 1 hora antes de pedir otro.';
     } elseif (!turnstile_ok()) {
         $error = 'Confirme que no es un robot e intente de nuevo.';
     } else {
-        limite_sumar($kIp);
-        limite_sumar($kDni);
-        $cli = uno('SELECT id, celular FROM clientes WHERE dni = ? AND activo = 1', [$dni]);
-        if ($cli) {
-            $codigo = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-            q('UPDATE otp SET usado = 1 WHERE cliente_id = ? AND usado = 0', [$cli['id']]);
-            q('INSERT INTO otp (cliente_id, hash, expira, ip, creado) VALUES (?,?,?,?,?)', [
-                $cli['id'], hash_hmac('sha256', $cli['id'] . '|' . $codigo, (string)cfg('pepper')), time() + 300, $ip, time()]);
-            $ok = enviar_sms($cli['celular'], "COMBOY VID: su codigo de acceso es $codigo. Vence en 5 minutos. No lo comparta con nadie.");
-            auditar('cliente:' . $cli['id'], $ok ? 'sms_enviado' : 'sms_fallo', 'Cel ' . celular_mascara($cli['celular']));
-        } else {
-            usleep(random_int(400000, 900000));               // mismo tiempo de respuesta: no revela si el DNI existe
-            auditar('anonimo', 'dni_no_registrado', dni_mascara($dni));
+        [$code, $r] = erp_api('codigo', ['dni' => $dni]);
+        if (!empty($r['ok'])) {
+            session_regenerate_id(true);
+            $_SESSION['login'] = ['dni' => $dni, 't' => time()];
+            redirigir('/clientes/verificar.php');
         }
-        session_regenerate_id(true);
-        $_SESSION['login'] = ['cliente' => $cli ? (int)$cli['id'] : 0, 't' => time(), 'fallos' => 0, 'dni' => dni_mascara($dni)];
-        redirigir('/clientes/verificar.php');
+        $error = $r['error'] ?? 'No se pudo enviar el código. Intente en unos minutos.';
     }
 }
 
-cabecera('Ingreso de clientes', 'cliente', null, true);
+cabecera('Ingreso de clientes', null, true);
 ?>
 <section class="tarjeta login">
   <h1>Seguimiento de trámites</h1>
