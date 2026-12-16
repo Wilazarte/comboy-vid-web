@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS tramites (
   cliente_id INTEGER NOT NULL REFERENCES clientes(id),
   tipo TEXT NOT NULL,
   estado TEXT NOT NULL,
+  categoria TEXT,
+  marca TEXT,
   vehiculo TEXT,
   serie TEXT,
   motor TEXT,

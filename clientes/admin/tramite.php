@@ -35,8 +35,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             redirigir('tramite.php?id=' . $id);
         }
     } elseif ($accion === 'datos') {
-        q('UPDATE tramites SET vehiculo=?, serie=?, motor=?, placa=?, nota=?, actualizado=? WHERE id=?', [
-            post('vehiculo', 120), strtoupper(post('serie', 40)), strtoupper(post('motor', 40)),
+        q('UPDATE tramites SET categoria=?, marca=?, vehiculo=?, serie=?, motor=?, placa=?, nota=?, actualizado=? WHERE id=?', [
+            categoria_post(), mb_strtoupper(post('marca', 40), 'UTF-8'), post('vehiculo', 120), strtoupper(post('serie', 40)), strtoupper(post('motor', 40)),
             strtoupper(preg_replace('/[^A-Za-z0-9\-]/', '', post('placa', 12))), post('nota', 500), ahora(), $id]);
         auditar(actor($u), 'tramite_editado', $t['codigo']);
         flash('Datos guardados.');
@@ -101,7 +101,7 @@ admin_menu($u);
 
 <section class="tarjeta">
   <div class="tramite-top"><span class="badge tipo-<?= e($t['tipo']) ?>"><?= e($tipos[$t['tipo']]['nombre'] ?? '') ?></span><span class="codigo-tr"><?= e($t['codigo']) ?></span></div>
-  <h1><?= e($t['vehiculo'] ?: 'Vehículo') ?> <?= $t['archivado'] ? '<span class="badge gris">archivado</span>' : '' ?></h1>
+  <h1><?= e(vehiculo_texto($t)) ?> <?= $t['archivado'] ? '<span class="badge gris">archivado</span>' : '' ?></h1>
   <div class="estado est-<?= e($t['estado']) ?> grande"><?= e($estados[$t['estado']][0] ?? $t['estado']) ?></div>
   <form method="post" class="form-grid">
     <?= csrf_campo() ?><input type="hidden" name="accion" value="estado">
@@ -143,7 +143,8 @@ admin_menu($u);
   <h2>Datos del vehículo</h2>
   <form method="post" class="form-grid" autocomplete="off">
     <?= csrf_campo() ?><input type="hidden" name="accion" value="datos">
-    <label>Vehículo <input name="vehiculo" maxlength="120" value="<?= e($t['vehiculo']) ?>"></label>
+    <?php campos_vehiculo($t); ?>
+    <label>Modelo, cilindrada y color <input name="vehiculo" maxlength="120" value="<?= e($t['vehiculo']) ?>"></label>
     <label>N.° de serie / VIN <input name="serie" maxlength="40" class="mayus" value="<?= e($t['serie']) ?>"></label>
     <label>N.° de motor <input name="motor" maxlength="40" class="mayus" value="<?= e($t['motor']) ?>"></label>
     <label>Placa <input name="placa" maxlength="12" class="mayus" value="<?= e($t['placa']) ?>"></label>

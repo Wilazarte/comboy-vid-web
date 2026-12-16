@@ -29,11 +29,9 @@ cabecera('Mis trámites', 'cliente', $c['nombres']);
     [$est, $desc] = estado_info($t['tipo'], $t['estado']);
     $pct = estado_progreso($t['tipo'], $t['estado']); ?>
   <a class="tarjeta tramite" href="/clientes/tramite.php?c=<?= e($t['codigo']) ?>">
-    <div class="tramite-top">
-      <span class="badge tipo-<?= e($t['tipo']) ?>"><?= e($tipos[$t['tipo']]['corto'] ?? $t['tipo']) ?></span>
-      <span class="codigo-tr"><?= e($t['codigo']) ?></span>
-    </div>
-    <h2><?= e($t['vehiculo'] ?: 'Vehículo') ?></h2>
+    <h2 class="tit-seg tipo-<?= e($t['tipo']) ?>"><?= e($tipos[$t['tipo']]['corto'] ?? $t['tipo']) ?></h2>
+    <p class="vehiculo"><?= e(vehiculo_texto($t)) ?></p>
+    <p class="codigo-tr"><?= e($t['codigo']) ?></p>
     <p class="meta"><?= $t['placa'] ? 'Placa <b>' . e($t['placa']) . '</b> · ' : '' ?>Actualizado <?= e(fecha_bonita($t['actualizado'])) ?></p>
     <div class="estado est-<?= e($t['estado']) ?>"><?= e($est) ?></div>
     <div class="barra"><span data-pct="<?= $pct ?>"></span></div>

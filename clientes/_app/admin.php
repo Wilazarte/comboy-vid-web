@@ -37,6 +37,16 @@ function admin_menu(array $u, string $activo = ''): void {
     foreach ($items as $f => $t) echo '<a href="/clientes/admin/' . $f . '"' . ($f === $activo ? ' class="activo"' : '') . '>' . e($t) . '</a>';
     echo '</nav>';
 }
+function categoria_post(): string { $c = post('categoria', 20); return isset(categorias_vehiculo()[$c]) ? $c : ''; }
+/** Selector de tipo de vehículo + concesionario (con sugerencias RONCO, ASYA, KATERS...). */
+function campos_vehiculo(array $t): void {
+    echo '<label>Tipo de vehículo <select name="categoria" required><option value="">Elegir…</option>';
+    foreach (categorias_vehiculo() as $k => $v) echo '<option value="' . e($k) . '"' . (($t['categoria'] ?? '') === $k ? ' selected' : '') . '>' . e($v) . '</option>';
+    echo '</select></label>';
+    echo '<label>Concesionario / marca <input name="marca" maxlength="40" list="marcas" class="mayus" placeholder="Ej. RONCO, ASYA, KATERS" value="' . e($t['marca'] ?? '') . '"></label><datalist id="marcas">';
+    foreach (marcas_sugeridas() as $m) echo '<option value="' . e($m) . '">';
+    echo '</datalist>';
+}
 function sin_tildes(string $s): string {
     $r = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $s);
     return $r === false ? $s : preg_replace('/[^\x20-\x7E]/', '', $r);

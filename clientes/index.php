@@ -49,7 +49,7 @@ cabecera('Ingreso de clientes', 'cliente', null, true);
 ?>
 <section class="tarjeta login">
   <h1>Seguimiento de trámites</h1>
-  <p class="sub">Consulte el estado de su <b>tarjeta de propiedad</b> y <b>placa vehicular</b>, y descargue su tarjeta las 24 horas.</p>
+  <p class="sub">Consulte el estado de su <b>tarjeta de propiedad (TIVe)</b> y <b>placa</b> de su moto lineal, cuatrimoto o carguera, y descargue su tarjeta las 24 horas.</p>
   <?php if ($error): ?><div class="aviso aviso-error"><?= e($error) ?></div><?php endif; ?>
   <form method="post" autocomplete="off" novalidate>
     <?= csrf_campo() ?>

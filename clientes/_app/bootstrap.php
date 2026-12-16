@@ -237,8 +237,8 @@ function fecha_bonita(?string $f): string {
 function tipos_tramite(): array {
     return [
         'tarjeta' => [
-            'nombre' => 'Tarjeta de Identificación Vehicular (tarjeta de propiedad)',
-            'corto'  => 'Tarjeta de propiedad',
+            'nombre' => 'Tarjeta de Identificación Vehicular electrónica (TIVe)',
+            'corto'  => 'SEGUIMIENTO TIVE',
             'estados' => [
                 'recibido'   => ['Documentos recibidos', 'Recibimos su expediente y lo estamos revisando.'],
                 'presentado' => ['Presentado en SUNARP', 'El título fue presentado en SUNARP para su inscripción.'],
@@ -250,7 +250,7 @@ function tipos_tramite(): array {
         ],
         'placa' => [
             'nombre' => 'Placa única nacional de rodaje',
-            'corto'  => 'Placa vehicular',
+            'corto'  => 'SEGUIMIENTO PLACAS',
             'estados' => [
                 'solicitada'  => ['Placa solicitada', 'Solicitamos la placa a la entidad autorizada.'],
                 'fabricacion' => ['En fabricación', 'La placa se está fabricando.'],
@@ -270,6 +270,20 @@ function estado_progreso(string $tipo, string $estado): int {
     $i = array_search($estado, $ks, true);
     if ($estado === 'observado') return 40;
     return $i === false ? 0 : (int)round(($i + 1) / count($ks) * 100);
+}
+/** Tipos de vehículo que tramitamos (de cualquier concesionario). */
+function categorias_vehiculo(): array {
+    return ['lineal' => 'Moto lineal', 'cuatrimoto' => 'Cuatrimoto', 'carguera' => 'Moto carguera', 'otro' => 'Otro vehículo'];
+}
+/** Concesionarios / marcas sugeridos (el equipo puede escribir cualquier otro). */
+function marcas_sugeridas(): array { return ['RONCO', 'ASYA', 'KATERS', 'COMBOY VID']; }
+/** Descripción del vehículo: "Moto carguera RONCO · modelo 200cc roja". */
+function vehiculo_texto(array $t): string {
+    $cat = categorias_vehiculo()[$t['categoria'] ?? ''] ?? '';
+    $a = trim($cat . ' ' . ($t['marca'] ?? ''));
+    $v = trim((string)($t['vehiculo'] ?? ''));
+    $r = trim($a . ($a !== '' && $v !== '' ? ' · ' : '') . $v);
+    return $r !== '' ? $r : 'Vehículo';
 }
 function tipos_documento(): array {
     return [

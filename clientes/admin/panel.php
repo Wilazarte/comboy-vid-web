@@ -50,7 +50,7 @@ admin_menu($u, 'panel.php');
       <td><a href="tramite.php?id=<?= (int)$t['id'] ?>"><b><?= e($t['codigo']) ?></b></a></td>
       <td><?= e($tipos[$t['tipo']]['corto'] ?? $t['tipo']) ?></td>
       <td><?= e($t['nombres']) ?><br><small><?= e($t['dni']) ?></small></td>
-      <td><?= e($t['vehiculo']) ?><br><small><?= e($t['placa'] ?: '—') ?></small></td>
+      <td><?= e(vehiculo_texto($t)) ?><br><small><?= e($t['placa'] ?: '—') ?></small></td>
       <td><span class="estado est-<?= e($t['estado']) ?>"><?= e(estado_info($t['tipo'], $t['estado'])[0]) ?></span></td>
       <td><small><?= e(fecha_bonita($t['actualizado'])) ?></small></td>
     </tr>

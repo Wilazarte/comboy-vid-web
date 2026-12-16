@@ -17,7 +17,7 @@ function cabecera(string $titulo, string $zona = 'cliente', ?string $quien = nul
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/clientes/assets/portal.css?v=1">
+<link rel="stylesheet" href="/clientes/assets/portal.css?v=3">
 <script src="/clientes/assets/portal.js?v=1" defer></script>
 <?php if ($turnstile && turnstile_activo()): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
 </head>

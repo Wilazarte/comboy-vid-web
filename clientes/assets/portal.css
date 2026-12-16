@@ -90,3 +90,8 @@ code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-size:.9em}
   .doc{grid-template-columns:1fr}
   .tabla{display:block;overflow-x:auto;white-space:nowrap}
 }
+.tit-seg{font-size:18px;letter-spacing:.3px;white-space:nowrap;margin:0 0 4px;padding-left:12px;border-left:5px solid var(--azul)}
+.tit-seg.tipo-placa{border-left-color:var(--rojo)}
+h1.tit-seg{font-size:24px}
+.vehiculo{font-weight:700;margin:0 0 2px}
+p.codigo-tr{margin:0 0 10px}

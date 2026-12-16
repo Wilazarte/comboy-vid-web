@@ -24,11 +24,9 @@ cabecera($t['codigo'], 'cliente', $c['nombres']);
 ?>
 <p class="migas"><a href="/clientes/panel.php">← Mis trámites</a></p>
 <section class="tarjeta">
-  <div class="tramite-top">
-    <span class="badge tipo-<?= e($t['tipo']) ?>"><?= e($tipos[$t['tipo']]['nombre'] ?? $t['tipo']) ?></span>
-    <span class="codigo-tr"><?= e($t['codigo']) ?></span>
-  </div>
-  <h1><?= e($t['vehiculo'] ?: 'Vehículo') ?></h1>
+  <h1 class="tit-seg tipo-<?= e($t['tipo']) ?>"><?= e($tipos[$t['tipo']]['corto'] ?? $t['tipo']) ?></h1>
+  <p class="vehiculo"><?= e(vehiculo_texto($t)) ?></p>
+  <p class="codigo-tr"><?= e($t['codigo']) ?> · <?= e($tipos[$t['tipo']]['nombre'] ?? '') ?></p>
   <dl class="datos">
     <?php if ($t['placa']): ?><dt>Placa</dt><dd><?= e($t['placa']) ?></dd><?php endif; ?>
     <?php if ($t['serie']): ?><dt>N.° de serie / VIN</dt><dd>•••••<?= e(substr($t['serie'], -4)) ?></dd><?php endif; ?>

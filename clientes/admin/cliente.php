@@ -46,8 +46,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         else {
             $estado = array_key_first($tipos[$tipo]['estados']);
             db()->beginTransaction();
-            q('INSERT INTO tramites (codigo, cliente_id, tipo, estado, vehiculo, serie, motor, placa, creado, actualizado) VALUES (?,?,?,?,?,?,?,?,?,?)',
-              ['TMP-' . bin2hex(random_bytes(6)), $id, $tipo, $estado, post('vehiculo', 120), strtoupper(post('serie', 40)), strtoupper(post('motor', 40)), placa_formato(post('placa', 12)), ahora(), ahora()]);
+            q('INSERT INTO tramites (codigo, cliente_id, tipo, estado, categoria, marca, vehiculo, serie, motor, placa, creado, actualizado) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+              ['TMP-' . bin2hex(random_bytes(6)), $id, $tipo, $estado, categoria_post(), mb_strtoupper(post('marca', 40), 'UTF-8'), post('vehiculo', 120), strtoupper(post('serie', 40)), strtoupper(post('motor', 40)), placa_formato(post('placa', 12)), ahora(), ahora()]);
             $tid = (int)db()->lastInsertId();
             $codigo = ($tipo === 'tarjeta' ? 'TP' : 'PL') . '-' . date('Y') . '-' . str_pad((string)$tid, 5, '0', STR_PAD_LEFT);
             q('UPDATE tramites SET codigo = ? WHERE id = ?', [$codigo, $tid]);
@@ -87,7 +87,7 @@ admin_menu($u, $c ? '' : 'cliente.php');
   <table class="tabla"><tr><th>Código</th><th>Tipo</th><th>Vehículo</th><th>Estado</th></tr>
   <?php foreach ($tramites as $t): ?>
     <tr><td><a href="tramite.php?id=<?= (int)$t['id'] ?>"><b><?= e($t['codigo']) ?></b></a><?= $t['archivado'] ? ' <span class="badge gris">archivado</span>' : '' ?></td>
-        <td><?= e($tipos[$t['tipo']]['corto'] ?? '') ?></td><td><?= e($t['vehiculo']) ?> <?= e($t['placa']) ?></td>
+        <td><?= e($tipos[$t['tipo']]['corto'] ?? '') ?></td><td><?= e(vehiculo_texto($t)) ?> <?= e($t['placa']) ?></td>
         <td><?= e(estado_info($t['tipo'], $t['estado'])[0]) ?></td></tr>
   <?php endforeach; ?></table>
   <?php endif; ?>
@@ -97,7 +97,8 @@ admin_menu($u, $c ? '' : 'cliente.php');
   <form method="post" class="form-grid" autocomplete="off">
     <?= csrf_campo() ?><input type="hidden" name="accion" value="tramite">
     <label>Tipo <select name="tipo" required><?php foreach ($tipos as $k => $t): ?><option value="<?= e($k) ?>"><?= e($t['nombre']) ?></option><?php endforeach; ?></select></label>
-    <label>Vehículo (marca, modelo, color) <input name="vehiculo" maxlength="120" placeholder="Ej. Moto carguera COMBOY 200cc roja"></label>
+    <?php campos_vehiculo([]); ?>
+    <label>Modelo, cilindrada y color <input name="vehiculo" maxlength="120" placeholder="Ej. 200cc roja"></label>
     <label>N.° de serie / VIN <input name="serie" maxlength="40" class="mayus"></label>
     <label>N.° de motor <input name="motor" maxlength="40" class="mayus"></label>
     <label>Placa (si ya tiene) <input name="placa" maxlength="12" class="mayus" placeholder="Ej. 1234-AB"></label>
