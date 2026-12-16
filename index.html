@@ -461,6 +461,15 @@ body{overflow-x:clip}
 @media (min-aspect-ratio:1/1){#fsLogo img{width:auto;height:58vh}#fsLogo p{font-size:4.2vh}}
 
 #fsBtn:hover{color:#93c5fd}
+/* PORTAL DE CLIENTES: botón de acceso en el menú */
+.nav-link.cli-nav{background:#2563EB;color:#fff;border-radius:8px;padding:.45rem .85rem;white-space:nowrap}
+.nav-link.cli-nav:hover{background:#1D4ED8}
+.nav-link.cli-nav::after{display:none}
+.nav-link.cli-nav-sm{font-size:.7rem;padding:.4rem .6rem}
+@media (max-width:479px){#fsBtn{display:none !important}.nav-link.cli-nav-sm{padding:.4rem .45rem;font-size:.64rem;letter-spacing:.01em}#cartBtn,#menuBtn{padding:.35rem}}
+@media (max-width:374px){.cli-nav-sm .cli-txt{display:none}}
+@media (max-width:479px){#mainbar>div{padding-left:1rem;padding-right:1rem;gap:.5rem}#mainbar .cv-logo{font-size:1.3rem}}
+#mobileMenu .nav-link.cli-nav{text-align:center;padding:.7rem 1rem}
 </style>
 <!-- Red de seguridad para navegadores antiguos (pantallas Android): si algún script falla,
      se muestra todo el contenido y se oculta el preloader en vez de quedar la página en blanco. -->
@@ -519,6 +528,7 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
         <a href="#galeria" class="nav-link">FABRICACIÓN</a>
         <a href="#contacto" class="nav-link">CONTACTO</a>
         <a href="convocatorias/" class="nav-link">EMPLEOS</a>
+        <a href="clientes/" class="nav-link cli-nav" title="Seguimiento de trámites TIVe y placas">🔒 MIS TRÁMITES</a>
         <a href="https://erp.comboyvid.com" target="_blank" rel="noopener noreferrer" class="nav-link erp-nav">ERP</a>
       </nav>
 
@@ -527,6 +537,7 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
           <svg class="fs-on" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
           <svg class="fs-off" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
         </button>
+        <a href="clientes/" class="nav-link cli-nav cli-nav-sm xl:hidden" title="Portal de clientes: seguimiento de trámites" aria-label="Mis trámites (portal de clientes)">🔒<span class="cli-txt"> TRÁMITES</span></a>
         <button id="cartBtn" class="relative p-2 text-white" aria-label="Abrir carrito de cotización">
           <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.5L22 7H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
           <span id="cartCount" class="badge-count absolute -top-0.5 -right-0.5 bg-cvred text-white rounded-full flex items-center justify-center font-bold px-1">0</span>
@@ -551,6 +562,7 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
         <a href="#galeria" class="nav-link text-base">FABRICACIÓN</a>
         <a href="#contacto" class="nav-link text-base">CONTACTO</a>
         <a href="convocatorias/" class="nav-link text-base">TRABAJA CON NOSOTROS</a>
+        <a href="clientes/" class="nav-link text-base cli-nav" title="Seguimiento de trámites TIVe y placas">🔒 MIS TRÁMITES (clientes)</a>
         <a href="https://erp.comboyvid.com" target="_blank" rel="noopener noreferrer" class="nav-link text-base erp-nav">ERP</a>
         <a href="#" target="_blank" rel="noopener" data-wa="Hola COMBOY VID, quiero una cotización." class="btn btn-red py-3 mt-2">Cotizar por WhatsApp</a>
       </div>
