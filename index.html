@@ -597,7 +597,157 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
   <a href="#equipos" aria-label="Ver Remolcador eléctrico" class="hero-zona" style="left:4%;top:38%;width:32%;height:53%"></a>
   <a href="#equipos" aria-label="Ver Coche minero" class="hero-zona" style="left:41%;top:36%;width:19%;height:55%"></a>
   <a href="#equipos" aria-label="Ver Remolcador minero" class="hero-zona" style="left:69%;top:33%;width:27%;height:58%"></a>
+  <!-- ===== TEMPORADA NAVIDAD Y AÑO NUEVO (decoración sobre la foto) · se retira sola el 07/01/2027 =====
+       Para quitarla antes: borra este bloque, la sección #fiestas y el bloque CSS/JS "NAVIDAD Y AÑO NUEVO". -->
+  <div class="fx-fiestas fx-deco" aria-hidden="true">
+    <svg class="fx-guirnalda" viewBox="0 0 1920 70" preserveAspectRatio="none"></svg>
+    <div class="fx-adornos">
+      <span class="fx-adorno" style="left:9%;height:15%"><i style="background:radial-gradient(circle at 35% 30%,#ff8a8a,#B91C1C 55%,#7f1010)"></i></span>
+      <span class="fx-adorno" style="left:15%;height:24%;animation-delay:-1.2s"><i style="background:radial-gradient(circle at 35% 30%,#fff3b0,#E0A82E 55%,#9a6c0c)"></i></span>
+      <span class="fx-adorno" style="left:21%;height:11%;animation-delay:-2.1s"><i style="background:radial-gradient(circle at 35% 30%,#9cc2ff,#2563EB 55%,#0B2A5B)"></i></span>
+      <span class="fx-adorno" style="left:79%;height:12%;animation-delay:-.6s"><i style="background:radial-gradient(circle at 35% 30%,#9cc2ff,#2563EB 55%,#0B2A5B)"></i></span>
+      <span class="fx-adorno" style="left:85%;height:22%;animation-delay:-1.8s"><i style="background:radial-gradient(circle at 35% 30%,#ff8a8a,#B91C1C 55%,#7f1010)"></i></span>
+      <span class="fx-adorno" style="left:91%;height:14%;animation-delay:-2.6s"><i style="background:radial-gradient(circle at 35% 30%,#fff3b0,#E0A82E 55%,#9a6c0c)"></i></span>
+    </div>
+    <div class="fx-fuegos">
+      <span style="left:24%;top:9%"></span><span style="left:74%;top:7%;animation-delay:-1.1s"></span>
+      <span style="left:33%;top:20%;animation-delay:-2s"></span><span style="left:66%;top:22%;animation-delay:-.5s"></span>
+    </div>
+    <div class="fx-nieve"></div>
+  </div>
 </section>
+
+<!-- ===================== SALUDO NAVIDAD Y AÑO NUEVO (temporal) =====================
+     Se muestra hasta el 07/01/2027 00:00 hora Perú y luego se oculta sola.
+     Antes del 26/12 dice "Feliz Navidad"; desde el 26/12 dice "Feliz Año Nuevo 2027".
+     Vista previa: ?fiestas=navidad  ·  ?fiestas=nuevo -->
+<section id="fiestas" class="fx-fiestas" aria-labelledby="fiestas-titulo">
+  <div class="fx-banda">
+    <div class="fx-card">
+      <div class="fx-estrella" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 4l12.4 30.6L95 37.6 70 59.4 77.8 92 50 74.6 22.2 92 30 59.4 5 37.6l32.6-3z" fill="#E0A82E"/></svg>
+      </div>
+      <p class="fx-ceja">COMBOY VID · FELICES FIESTAS</p>
+      <h2 id="fiestas-titulo" class="fx-titulo">
+        <span class="fx-t-navidad">¡Feliz Navidad <span class="fx-y">y</span> Próspero Año Nuevo 2027!</span>
+        <span class="fx-t-nuevo">¡Feliz Año Nuevo 2027!</span>
+      </h2>
+      <div class="fx-separador" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+      <p class="fx-texto">A nuestros clientes, mineros y aliados de todo el Perú: <strong>gracias por confiar en COMBOY VID durante este 2026.</strong>
+        Cada remolcador, cada coche minero y cada repuesto que fabricamos en Arequipa lleva el esfuerzo de nuestro equipo y el respaldo de su confianza.</p>
+      <p class="fx-texto">
+        <span class="fx-t-navidad">Les deseamos una Navidad en paz junto a sus familias y un 2027 lleno de salud, seguridad en cada jornada y grandes proyectos.</span>
+        <span class="fx-t-nuevo">Que este 2027 llegue con salud, seguridad en cada jornada y grandes proyectos para ustedes y sus familias.</span>
+        ¡Seguimos trabajando para ustedes!</p>
+      <p class="fx-firma">Con gratitud,<br><span>la familia COMBOY VID</span></p>
+      <a href="#" target="_blank" rel="noopener" data-wa="Hola COMBOY VID, ¡felices fiestas! Quiero planificar mis equipos para el 2027." class="fx-btn">Planifica tus equipos 2027 por WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<style>
+/* ===== NAVIDAD Y AÑO NUEVO (temporal, se oculta sola el 07/01/2027) ===== */
+.fx-fiestas{display:none}
+html.fiestas-on .fx-fiestas{display:block}
+html.fiestas-navidad .fx-t-nuevo, html.fiestas-nuevo .fx-t-navidad{display:none}
+html:not(.fiestas-nuevo) .fx-fuegos{display:none}
+/* Decoración sobre la foto */
+#inicio .fx-deco{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;pointer-events:none;overflow:hidden}
+#inicio .fx-guirnalda{position:absolute;top:0;left:0;width:100%;height:3.6cqw;min-height:26px;overflow:visible;z-index:3}
+.fx-guirnalda .fx-cable{fill:none;stroke:#1f3b1f;stroke-width:3}
+.fx-guirnalda .fx-foco{animation:fxBrillo 1.6s ease-in-out infinite alternate}
+@keyframes fxBrillo{from{opacity:.35}to{opacity:1}}
+#inicio .fx-adorno{position:absolute;top:0;width:2px;background:linear-gradient(#c9a64a,#8a6d22);transform-origin:50% 0;animation:fxBalanceo 3.2s ease-in-out infinite alternate}
+#inicio .fx-adorno i{position:absolute;left:50%;bottom:0;width:2.6cqw;height:2.6cqw;min-width:18px;min-height:18px;margin-left:-1.3cqw;transform:translateY(90%);border-radius:50%;
+  box-shadow:0 4px 12px rgba(0,0,0,.25),inset -3px -4px 8px rgba(0,0,0,.25)}
+#inicio .fx-adorno i:before{content:"";position:absolute;left:50%;top:-14%;width:30%;height:20%;margin-left:-15%;background:#c9a64a;border-radius:2px}
+@keyframes fxBalanceo{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#inicio .fx-nieve span{position:absolute;top:0;height:100%;animation:fxCae linear infinite}
+#inicio .fx-nieve span:after{content:"";position:absolute;left:0;bottom:100%;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.95),0 0 2px rgba(11,42,91,.35)}
+#inicio .fx-nieve span.fx-oro:after{background:#F5C84C;box-shadow:0 0 8px rgba(245,200,76,.9)}
+@keyframes fxCae{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,20px),105%,0)}}
+#inicio .fx-fuegos span{position:absolute;width:6px;height:6px;border-radius:50%;animation:fxFuego 2.6s ease-out infinite;
+  box-shadow:0 -40px #F5C84C,28px -28px #E30613,40px 0 #3B82F6,28px 28px #F5C84C,0 40px #E30613,-28px 28px #3B82F6,-40px 0 #F5C84C,-28px -28px #E30613}
+@keyframes fxFuego{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+/* Banda de saludo */
+#fiestas{background:#0B2A5B;background-image:radial-gradient(circle at 12% 20%,rgba(245,200,76,.18),transparent 40%),radial-gradient(circle at 88% 80%,rgba(185,28,28,.28),transparent 45%),linear-gradient(135deg,#0B2A5B,#1E293B);
+  padding:40px 20px;border-top:4px solid #B91C1C;border-bottom:4px solid #E0A82E}
+.fx-banda{max-width:880px;margin:0 auto}
+.fx-card{position:relative;background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.08),0 18px 40px rgba(0,0,0,.25);padding:44px 40px 34px;text-align:center;
+  background-image:linear-gradient(#fff,#fff),repeating-linear-gradient(135deg,#B91C1C 0 14px,#fff 14px 28px,#0B2A5B 28px 42px,#fff 42px 56px);
+  background-origin:border-box;background-clip:padding-box,border-box;border:6px solid transparent}
+.fx-estrella{position:absolute;left:50%;top:-30px;width:56px;height:56px;margin-left:-28px;filter:drop-shadow(0 0 10px rgba(245,200,76,.8))}
+.fx-estrella svg{width:100%;height:100%;animation:fxGira 6s ease-in-out infinite alternate}
+@keyframes fxGira{from{transform:rotate(-8deg) scale(.95)}to{transform:rotate(8deg) scale(1.05)}}
+.fx-ceja{color:#B91C1C;font-size:12px;letter-spacing:.3em;margin:0 0 10px}
+.fx-titulo{color:#0B2A5B;font-size:34px;line-height:1.2;margin:0}
+.fx-titulo .fx-y{color:#B91C1C}
+.fx-separador{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 18px;color:#E0A82E}
+.fx-separador span{display:block;width:70px;height:2px;background:#E0A82E}
+.fx-texto{color:#334155;font-size:16px;line-height:1.75;margin:0 auto 12px;max-width:700px}
+.fx-texto strong{color:#0B2A5B}
+.fx-firma{color:#475569;font-style:italic;font-size:15px;margin:18px 0 22px}
+.fx-firma span{color:#B91C1C;font-style:normal;font-size:18px}
+.fx-btn{display:inline-flex;align-items:center;gap:.5em;background:#2563EB;color:#fff !important;border-radius:8px;padding:12px 22px;font-size:15px;box-shadow:0 6px 18px rgba(37,99,235,.35);transition:filter .2s}
+.fx-btn:hover{filter:brightness(1.1)}
+@media (max-width:640px){
+  #inicio .fx-deco{z-index:4}
+  #inicio .fx-adorno{display:none}
+  #inicio .fx-guirnalda{height:22px}
+  .fx-ceja{font-size:11px;letter-spacing:.15em}
+  #fiestas{padding:34px 12px 24px}
+  .fx-card{padding:38px 18px 26px}
+  .fx-titulo{font-size:24px}
+  .fx-texto{font-size:15px}
+  .fx-btn{font-size:14px;padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fx-fiestas *, .fx-fiestas *:after{animation:none !important}
+  #inicio .fx-nieve{display:none}
+}
+</style>
+<script>
+/* NAVIDAD Y AÑO NUEVO · decide fase por fecha en hora Perú (UTC-5) */
+(function(){
+  try{
+    var FIN = Date.UTC(2027,0,7,5,0,0);      // 07/01/2027 00:00 Perú → se oculta
+    var NUEVO = Date.UTC(2026,11,26,5,0,0);  // 26/12/2026 00:00 Perú → "Feliz Año Nuevo"
+    var ahora = Date.now(), q = location.search, fase = null;
+    if (q.indexOf('fiestas=navidad') > -1) fase = 'navidad';
+    else if (q.indexOf('fiestas=nuevo') > -1) fase = 'nuevo';
+    else if (ahora < FIN) fase = ahora < NUEVO ? 'navidad' : 'nuevo';
+    if (!fase) return;
+    var h = document.documentElement;
+    h.className += ' fiestas-on fiestas-' + fase;
+    // Guirnalda de luces
+    var svg = document.querySelector('#inicio .fx-guirnalda');
+    if (svg){
+      var colores = ['#E30613','#F5C84C','#3B82F6','#22C55E'], n = 32, s = '', d = 'M0 6';
+      for (var k = 0; k < n; k++){ var x0 = k*1920/n; d += ' Q' + (x0 + 1920/n/2) + ' 40 ' + (x0 + 1920/n) + ' 6'; }
+      s += '<path class="fx-cable" d="' + d + '"/>';
+      for (var j = 0; j < n; j++){
+        var x = j*1920/n + 1920/n/2, c = colores[j % 4];
+        s += '<g class="fx-foco" style="animation-delay:' + (-(j%5)*0.35) + 's">'
+          + '<rect x="' + (x-4) + '" y="19" width="8" height="8" rx="1" fill="#2d2d2d"/>'
+          + '<ellipse cx="' + x + '" cy="37" rx="8" ry="12" fill="' + c + '" style="filter:drop-shadow(0 0 6px ' + c + ')"/></g>';
+      }
+      svg.innerHTML = s;
+    }
+    // Nieve y destellos dorados
+    var nieve = document.querySelector('#inicio .fx-nieve');
+    if (nieve){
+      var html = '', cant = window.innerWidth < 640 ? 22 : 46;
+      for (var i = 0; i < cant; i++){
+        var oro = i % 5 === 0, size = (3 + Math.random()*5).toFixed(1);
+        html += '<span class="' + (oro ? 'fx-oro' : '') + '" style="left:' + (Math.random()*100).toFixed(1) + '%;--s:' + size + 'px;--dx:' + ((Math.random()*60)-30).toFixed(0) + 'px;'
+          + 'animation-duration:' + (7 + Math.random()*8).toFixed(1) + 's;animation-delay:' + (-Math.random()*15).toFixed(1) + 's"></span>';
+      }
+      nieve.innerHTML = html;
+    }
+  }catch(e){}
+})();
+</script>
+<!-- ===================== FIN SALUDO NAVIDAD Y AÑO NUEVO ===================== -->
 
 <!-- ===================== 3. NOSOTROS ===================== -->
 <section id="nosotros" class="slide bg-white" data-title="Nosotros">
