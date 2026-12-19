@@ -16,7 +16,7 @@ function cabecera(string $titulo, ?string $quien = null, bool $turnstile = false
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/clientes/assets/portal.css?v=3">
+<link rel="stylesheet" href="/clientes/assets/portal.css?v=4">
 <script src="/clientes/assets/portal.js?v=1" defer></script>
 <?php if ($turnstile && turnstile_activo()): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
 </head>
@@ -33,10 +33,26 @@ function cabecera(string $titulo, ?string $quien = null, bool $turnstile = false
     <nav class="cab-nav"><a href="/">← Volver a la web</a></nav>
   <?php endif; ?>
 </header>
+<?php if (temporada_navidad()): ?><div class="guirnalda" aria-hidden="true"></div><?php endif; ?>
 <main class="contenido">
+<?php if (temporada_navidad()): ?>
+  <section class="navidad" aria-label="Saludo de Navidad y Año Nuevo">
+    <img src="/clientes/assets/arbol.svg" alt="" width="56" height="63">
+    <div>
+      <h2>¡Feliz Navidad y Próspero Año Nuevo 2027!</h2>
+      <p>Que estas fiestas llenen su hogar de paz, unión y alegría, y que el nuevo año le traiga salud y prosperidad. Gracias por confiar sus trámites a COMBOY VID.</p>
+    </div>
+  </section>
+<?php endif; ?>
 <?php
     if (!empty($_SESSION['_aviso'])) { echo '<div class="aviso aviso-warn">' . e($_SESSION['_aviso']) . '</div>'; unset($_SESSION['_aviso']); }
     if ($f = tomar_flash()) echo '<div class="aviso aviso-' . e($f[0]) . '">' . e($f[1]) . '</div>';
+}
+
+/** Saludo navideño temporal: se muestra hasta el 06/01/2027 (hora de Perú) y se retira solo desde el 07/01/2027. */
+function temporada_navidad(): bool {
+    $ahora = new DateTimeImmutable('now', new DateTimeZone('America/Lima'));
+    return $ahora < new DateTimeImmutable('2027-01-07 00:00:00', new DateTimeZone('America/Lima'));
 }
 
 function pie(): void {
