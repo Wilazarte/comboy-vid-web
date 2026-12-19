@@ -95,3 +95,10 @@ code{background:#F1F5F9;padding:1px 5px;border-radius:4px;font-size:.9em}
 h1.tit-seg{font-size:24px}
 .vehiculo{font-weight:700;margin:0 0 2px}
 p.codigo-tr{margin:0 0 10px}
+/* NAVIDAD Y AÑO NUEVO (temporal: plantilla.php deja de mostrarlo desde el 07/01/2027) */
+.guirnalda{height:46px;background:url(guirnalda.svg) repeat-x top left;background-size:240px 46px;margin-bottom:-18px;position:relative;z-index:1;pointer-events:none}
+.navidad{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#0F172A,#1E293B 60%,#3B1D1D);color:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.12);padding:20px 24px;margin:0 0 22px;border:1px solid rgba(212,160,23,.55)}
+.navidad img{flex:0 0 auto;width:56px;height:63px}
+.navidad h2{color:#FACC15;margin:0 0 4px;font-size:19px}
+.navidad p{margin:0;font-size:14px;line-height:1.6;color:#E2E8F0}
+@media (max-width:520px){.navidad{padding:16px;gap:12px}.navidad img{width:42px;height:47px}.navidad h2{font-size:16px}.navidad p{font-size:13px}}
