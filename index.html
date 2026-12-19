@@ -597,7 +597,200 @@ window.onerror=function(){var h=document.documentElement;if(h.className.indexOf(
   <a href="#equipos" aria-label="Ver Remolcador eléctrico" class="hero-zona" style="left:4%;top:38%;width:32%;height:53%"></a>
   <a href="#equipos" aria-label="Ver Coche minero" class="hero-zona" style="left:41%;top:36%;width:19%;height:55%"></a>
   <a href="#equipos" aria-label="Ver Remolcador minero" class="hero-zona" style="left:69%;top:33%;width:27%;height:58%"></a>
+  <!-- ===== NAVIDAD Y AÑO NUEVO · OPCIÓN B "NOCHE DORADA" (decoración sobre la foto) · se retira sola el 07/01/2027 =====
+       Para quitarla antes: borra este bloque, la sección #fiestas y el bloque CSS/JS "NOCHE DORADA". -->
+  <div class="fb-fiestas fb-deco" aria-hidden="true">
+    <div class="fb-lazo">
+      <svg viewBox="0 0 200 200">
+        <path d="M0 70 L130 200 L200 200 L0 0z" fill="#B91C1C"/><path d="M0 70 L130 200" stroke="#F5C84C" stroke-width="4"/><path d="M0 0 L200 200" stroke="#F5C84C" stroke-width="4"/>
+        <g transform="translate(62 62) rotate(45)">
+          <path d="M0 0 C-40 -38 -62 -4 -40 14 C-26 24 -10 12 0 0z" fill="#E30613" stroke="#8f0f0f" stroke-width="2"/>
+          <path d="M0 0 C40 -38 62 -4 40 14 C26 24 10 12 0 0z" fill="#E30613" stroke="#8f0f0f" stroke-width="2"/>
+          <path d="M-4 4 L-22 46 L-10 40 L-6 52z M4 4 L22 46 L10 40 L6 52z" fill="#c41212"/>
+          <circle r="9" fill="#F5C84C" stroke="#b8891d" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="fb-banda-esquina"><span>FELICES FIESTAS</span></div>
+    <div class="fb-confeti"></div>
+    <div class="fb-cinta"><div class="fb-cinta-txt"><span class="fb-cinta-item"></span><span class="fb-cinta-item"></span></div></div>
+  </div>
 </section>
+
+<!-- ===================== SALUDO NAVIDAD Y AÑO NUEVO · OPCIÓN B "NOCHE DORADA" (temporal) =====================
+     Se muestra hasta el 07/01/2027 00:00 hora Perú y luego se oculta sola.
+     Antes del 26/12 dice "Feliz Navidad"; desde el 26/12 dice "Feliz Año Nuevo 2027".
+     Vista previa: ?fiestas=navidad  ·  ?fiestas=nuevo -->
+<section id="fiestas" class="fb-fiestas" aria-labelledby="fiestas-titulo">
+  <div class="fb-cielo" aria-hidden="true"></div>
+  <div class="fb-grid">
+    <div class="fb-arbol-wrap" aria-hidden="true">
+      <svg class="fb-arbol" viewBox="0 0 240 300"></svg>
+      <div class="fb-anio">2027</div>
+    </div>
+    <div class="fb-mensaje">
+      <p class="fb-ceja">COMBOY VID · FELICES FIESTAS</p>
+      <h2 id="fiestas-titulo" class="fb-titulo">
+        <span class="fb-t-navidad">¡Feliz Navidad<br><em>y Próspero Año Nuevo!</em></span>
+        <span class="fb-t-nuevo">¡Feliz Año Nuevo<br><em>2027!</em></span>
+      </h2>
+      <p class="fb-texto"><strong>Gracias a cada cliente, minero y aliado que confió en nosotros este 2026.</strong>
+        Ustedes hicieron posible que cada remolcador, coche minero y repuesto fabricado en Arequipa llegue a las minas del Perú.</p>
+      <p class="fb-texto">
+        <span class="fb-t-navidad">Que esta Navidad llene sus hogares de paz y que el 2027 traiga salud, seguridad en cada jornada y grandes proyectos.</span>
+        <span class="fb-t-nuevo">Que el 2027 traiga salud, seguridad en cada jornada y grandes proyectos para ustedes y sus familias.</span></p>
+      <div class="fb-cuenta" id="fb-cuenta">
+        <p class="fb-cuenta-tit">Cuenta regresiva al 2027</p>
+        <div class="fb-cajas"><div><b data-u="d">0</b><span>días</span></div><div><b data-u="h">0</b><span>horas</span></div><div><b data-u="m">0</b><span>min</span></div><div><b data-u="s">0</b><span>seg</span></div></div>
+      </div>
+      <p class="fb-firma">— La familia <span>COMBOY VID</span></p>
+      <a href="#" target="_blank" rel="noopener" data-wa="Hola COMBOY VID, ¡felices fiestas! Quiero planificar mis equipos para el 2027." class="fb-btn">Planifica tus equipos 2027 por WhatsApp <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<style>
+/* ===== NOCHE DORADA · Navidad y Año Nuevo (temporal, se oculta sola el 07/01/2027) ===== */
+.fb-fiestas{display:none}
+html.fiestas-on .fb-fiestas{display:block}
+html.fiestas-navidad .fb-t-nuevo, html.fiestas-nuevo .fb-t-navidad{display:none}
+/* Sobre la foto */
+#inicio .fb-deco{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;pointer-events:none;overflow:hidden}
+#inicio .fb-lazo{position:absolute;top:0;left:0;width:13cqw;min-width:70px;filter:drop-shadow(2px 4px 6px rgba(0,0,0,.35))}
+#inicio .fb-lazo svg{display:block;width:100%;height:auto}
+#inicio .fb-banda-esquina{position:absolute;top:2.6cqw;right:-5.2cqw;width:22cqw;transform:rotate(38deg);background:linear-gradient(90deg,#b8891d,#F5C84C 30%,#fff1b8 50%,#F5C84C 70%,#b8891d);
+  text-align:center;padding:.45cqw 0;box-shadow:0 3px 10px rgba(0,0,0,.35);border-top:2px solid #B91C1C;border-bottom:2px solid #B91C1C}
+#inicio .fb-banda-esquina span{color:#0B2A5B;font-size:1.15cqw;font-weight:800 !important;letter-spacing:.18em}
+#inicio .fb-confeti span{position:absolute;top:0;height:100%;animation:fbCae linear infinite}
+#inicio .fb-confeti span:after{content:"";position:absolute;left:0;bottom:100%;width:var(--w,6px);height:var(--h,10px);background:var(--c,#F5C84C);border-radius:1px;animation:fbGira 1.4s linear infinite;box-shadow:0 0 4px rgba(255,255,255,.6)}
+@keyframes fbCae{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,20px),105%,0)}}
+@keyframes fbGira{from{transform:rotate(0) scaleX(1)}50%{transform:rotate(180deg) scaleX(.3)}to{transform:rotate(360deg) scaleX(1)}}
+#inicio .fb-cinta{position:absolute;left:0;right:0;bottom:0;height:5.4%;display:flex;align-items:center;overflow:hidden;background:rgba(11,42,91,.72);border-top:1px solid rgba(245,200,76,.7)}
+#inicio .fb-cinta-txt{display:flex;white-space:nowrap;animation:fbCinta 40s linear infinite}
+#inicio .fb-cinta-item{padding-right:3em;color:#F5C84C;font-size:1.25cqw;font-weight:700 !important;letter-spacing:.08em}
+@keyframes fbCinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Banda de saludo */
+#fiestas{position:relative;overflow:hidden;padding:56px 24px;background:radial-gradient(ellipse at 50% 0%,#1d3a72 0%,#0B2A5B 35%,#07152e 100%);border-top:3px solid #F5C84C;border-bottom:3px solid #F5C84C}
+.fb-cielo{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.fb-cielo i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:fbTitila 2.5s ease-in-out infinite alternate}
+@keyframes fbTitila{from{opacity:.15}to{opacity:1}}
+.fb-grid{position:relative;max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:56px}
+.fb-arbol-wrap{flex:0 0 300px;text-align:center}
+.fb-arbol{width:100%;height:auto;overflow:visible}
+.fb-arbol .fb-luz{animation:fbTitila 1.4s ease-in-out infinite alternate}
+.fb-anio{margin-top:-6px;font-size:64px;line-height:1;letter-spacing:.06em;background:linear-gradient(180deg,#fff1b8,#F5C84C 45%,#b8891d);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(245,200,76,.45))}
+.fb-mensaje{flex:1;color:#E2E8F0}
+.fb-ceja{color:#F5C84C;font-size:12px;letter-spacing:.32em;margin:0 0 12px}
+.fb-titulo{color:#fff;font-size:44px;line-height:1.12;margin:0 0 18px}
+.fb-titulo em{font-style:italic;color:#F5C84C}
+.fb-texto{font-size:16px;line-height:1.75;margin:0 0 12px;color:#CBD5E1}
+.fb-texto strong{color:#fff}
+.fb-cuenta{margin:22px 0 6px}
+.fb-cuenta-tit{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#94A3B8;margin:0 0 8px}
+.fb-cajas{display:flex;gap:10px}
+.fb-cajas div{min-width:70px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(245,200,76,.55);border-radius:12px;padding:10px 6px}
+.fb-cajas b{display:block;font-size:28px;color:#F5C84C;line-height:1.1}
+.fb-cajas span{font-size:11px;color:#CBD5E1;letter-spacing:.08em}
+.fb-firma{margin:18px 0 22px;font-style:italic;color:#CBD5E1;font-size:16px}
+.fb-firma span{font-style:normal;color:#fff}
+.fb-btn{display:inline-flex;align-items:center;gap:.5em;background:#2563EB;color:#fff !important;border-radius:8px;padding:13px 24px;font-size:15px;box-shadow:0 6px 18px rgba(37,99,235,.45);transition:filter .2s}
+.fb-btn:hover{filter:brightness(1.1)}
+@media (max-width:860px){
+  .fb-grid{flex-direction:column;gap:20px;text-align:center}
+  .fb-arbol-wrap{flex:none;width:200px}
+  .fb-anio{font-size:46px}
+  .fb-cajas{justify-content:center}
+}
+@media (max-width:640px){
+  #inicio .fb-deco{z-index:4}
+  #inicio .fb-banda-esquina{top:14px;right:-38px;width:150px;padding:3px 0}
+  #inicio .fb-banda-esquina span{font-size:9px}
+  #inicio .fb-cinta{display:none}
+  .fb-arbol-wrap{width:150px}
+  .fb-anio{font-size:38px}
+  .fb-ceja{font-size:11px;letter-spacing:.15em}
+  #fiestas{padding:40px 14px}
+  .fb-titulo{font-size:30px}
+  .fb-texto{font-size:15px}
+  .fb-cajas div{min-width:62px}
+  .fb-btn{font-size:14px;padding:12px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fb-fiestas *, .fb-fiestas *:after{animation:none !important}
+  #inicio .fb-confeti{display:none}
+}
+</style>
+<script>
+/* NOCHE DORADA · decide fase por fecha en hora Perú (UTC-5) */
+(function(){
+  try{
+    var FIN = Date.UTC(2027,0,7,5,0,0);       // 07/01/2027 00:00 Perú → se oculta
+    var NUEVO = Date.UTC(2026,11,26,5,0,0);   // 26/12/2026 00:00 Perú → "Feliz Año Nuevo"
+    var ANIO = Date.UTC(2027,0,1,5,0,0);      // 01/01/2027 00:00 Perú → fin de la cuenta regresiva
+    var ahora = Date.now(), q = location.search, fase = null;
+    if (q.indexOf('fiestas=navidad') > -1) fase = 'navidad';
+    else if (q.indexOf('fiestas=nuevo') > -1) fase = 'nuevo';
+    else if (ahora < FIN) fase = ahora < NUEVO ? 'navidad' : 'nuevo';
+    if (!fase) return;
+    document.documentElement.className += ' fiestas-on fiestas-' + fase;
+    var R = Math.random;
+    // Cinta inferior
+    var txt = fase === 'navidad'
+      ? '★ ¡Feliz Navidad! ★ ¡Próspero Año Nuevo 2027! ★ Gracias por confiar en COMBOY VID ★ Fabricación peruana de equipos mineros '
+      : '★ ¡Feliz Año Nuevo 2027! ★ Gracias por un 2026 de trabajo juntos ★ COMBOY VID · Fabricación peruana de equipos mineros ';
+    var items = document.querySelectorAll('#inicio .fb-cinta-item');
+    for (var a = 0; a < items.length; a++) items[a].textContent = txt + txt;
+    // Confeti dorado/rojo/azul
+    var conf = document.querySelector('#inicio .fb-confeti');
+    if (conf){
+      var cols = ['#F5C84C','#F5C84C','#fff1b8','#E30613','#3B82F6'], h = '', n = window.innerWidth < 640 ? 20 : 40;
+      for (var i = 0; i < n; i++){
+        h += '<span style="left:' + (R()*100).toFixed(1) + '%;--c:' + cols[i%5] + ';--w:' + (4+R()*4).toFixed(0) + 'px;--h:' + (7+R()*6).toFixed(0) + 'px;--dx:' + (R()*80-40).toFixed(0) + 'px;'
+          + 'animation-duration:' + (8+R()*8).toFixed(1) + 's;animation-delay:' + (-R()*16).toFixed(1) + 's"></span>';
+      }
+      conf.innerHTML = h;
+    }
+    // Cielo estrellado
+    var cielo = document.querySelector('#fiestas .fb-cielo');
+    if (cielo){
+      var e = '';
+      for (var k = 0; k < 70; k++) e += '<i style="left:' + (R()*100).toFixed(1) + '%;top:' + (R()*100).toFixed(1) + '%;animation-delay:' + (-R()*2.5).toFixed(1) + 's;opacity:.5"></i>';
+      cielo.innerHTML = e;
+    }
+    // Árbol de luces
+    var arbol = document.querySelector('#fiestas .fb-arbol');
+    if (arbol){
+      var luces = ['#F5C84C','#E30613','#3B82F6','#22C55E','#fff1b8'], s = '', filas = 13;
+      s += '<rect x="108" y="268" width="24" height="26" rx="3" fill="#7c4a1e"/>';
+      for (var f = 0; f < filas; f++){
+        var y = 40 + f*18, cant = f + 2, ancho = 16 + f*15.5;
+        for (var c = 0; c < cant; c++){
+          var x = 120 - ancho/2 + (cant === 1 ? ancho/2 : c*ancho/(cant-1)), col = luces[(f*3+c)%5], r = 3.4 + R()*1.6;
+          s += '<circle class="fb-luz" cx="' + x.toFixed(1) + '" cy="' + (y + (R()*4-2)).toFixed(1) + '" r="' + r.toFixed(1) + '" fill="' + col + '" style="animation-delay:' + (-R()*1.4).toFixed(2) + 's;filter:drop-shadow(0 0 4px ' + col + ')"/>';
+        }
+      }
+      s += '<path d="M120 4l7.6 18.8 20 1.8-15.2 13.4 4.8 19.8L120 47 102.8 57.8l4.8-19.8L92.4 24.6l20-1.8z" fill="#F5C84C" style="filter:drop-shadow(0 0 10px #F5C84C)"/>';
+      arbol.innerHTML = s;
+    }
+    // Cuenta regresiva al 2027
+    var caja = document.getElementById('fb-cuenta');
+    if (caja){
+      var celdas = {}, us = ['d','h','m','s'];
+      for (var u = 0; u < 4; u++) celdas[us[u]] = caja.querySelector('[data-u="' + us[u] + '"]');
+      var tic = function(){
+        var t = ANIO - Date.now();
+        if (t <= 0){ caja.querySelector('.fb-cuenta-tit').textContent = '¡Bienvenido 2027!'; caja.querySelector('.fb-cajas').style.display = 'none'; return; }
+        var sg = Math.floor(t/1000);
+        celdas.d.textContent = Math.floor(sg/86400); celdas.h.textContent = Math.floor(sg%86400/3600);
+        celdas.m.textContent = Math.floor(sg%3600/60); celdas.s.textContent = sg%60;
+        setTimeout(tic, 1000);
+      };
+      tic();
+    }
+  }catch(err){}
+})();
+</script>
+<!-- ===================== FIN SALUDO NOCHE DORADA ===================== -->
 
 <!-- ===================== 3. NOSOTROS ===================== -->
 <section id="nosotros" class="slide bg-white" data-title="Nosotros">
