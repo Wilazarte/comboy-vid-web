@@ -16,11 +16,11 @@ function cabecera(string $titulo, ?string $quien = null, bool $turnstile = false
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/clientes/assets/portal.css?v=4">
+<link rel="stylesheet" href="/clientes/assets/portal.css?v=5">
 <script src="/clientes/assets/portal.js?v=1" defer></script>
 <?php if ($turnstile && turnstile_activo()): ?><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><?php endif; ?>
 </head>
-<body<?= $quien ? ' data-inactividad="900" data-salir="' . e($salir) . '"' : '' ?>>
+<body<?= temporada_navidad() ? ' class="temporada"' : '' ?><?= $quien ? ' data-inactividad="900" data-salir="' . e($salir) . '"' : '' ?>>
 <header class="cab">
   <a class="logo" href="<?= $quien ? '/clientes/panel.php' : '/' ?>"><span class="l1">COMBOY</span> <span class="l2">VID</span></a>
   <span class="cab-tit">Portal de clientes</span>
@@ -33,9 +33,16 @@ function cabecera(string $titulo, ?string $quien = null, bool $turnstile = false
     <nav class="cab-nav"><a href="/">← Volver a la web</a></nav>
   <?php endif; ?>
 </header>
-<?php if (temporada_navidad()): ?><div class="guirnalda" aria-hidden="true"></div><?php endif; ?>
+<?php if (temporada_navidad()): ?>
+<div class="navidad-fondo" aria-hidden="true">
+  <img class="nf-logo" src="/public/images/logo-comboy-vid-portada.svg" alt="">
+</div>
+<div class="guirnalda" aria-hidden="true"></div>
+<?php endif; ?>
 <main class="contenido">
 <?php if (temporada_navidad()): ?>
+  <img class="nf-arbol" src="/clientes/assets/arbol-grande.svg" alt="" aria-hidden="true">
+  <img class="nf-arbol nf-arbol-2" src="/clientes/assets/arbol-grande.svg" alt="" aria-hidden="true">
   <section class="navidad" aria-label="Saludo de Navidad y Año Nuevo">
     <img src="/clientes/assets/arbol.svg" alt="" width="56" height="63">
     <div>

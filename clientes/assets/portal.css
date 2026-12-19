@@ -102,3 +102,13 @@ p.codigo-tr{margin:0 0 10px}
 .navidad h2{color:#FACC15;margin:0 0 4px;font-size:19px}
 .navidad p{margin:0;font-size:14px;line-height:1.6;color:#E2E8F0}
 @media (max-width:520px){.navidad{padding:16px;gap:12px}.navidad img{width:42px;height:47px}.navidad h2{font-size:16px}.navidad p{font-size:13px}}
+/* Fondo navideño a toda la pantalla: nieve, logo como marca de agua y árbol grande con regalos */
+body.temporada{background:#E2E8F0 url(nieve.svg) repeat;background-size:220px 220px;position:relative}
+body.temporada .cab,body.temporada .contenido,body.temporada .pie,body.temporada .guirnalda{position:relative;z-index:1}
+.navidad-fondo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;pointer-events:none;overflow:hidden}
+.nf-logo{position:absolute;left:50%;top:55%;width:min(1100px,92vw);transform:translate(-50%,-50%);opacity:.1}
+body.temporada{overflow-x:hidden}
+.nf-arbol{position:absolute;z-index:-1;bottom:0;left:calc(50% - 50vw + 1vw);height:min(64vh,580px);width:auto}
+.nf-arbol-2{left:auto;right:calc(50% - 50vw + 1vw)}
+@media (max-width:1180px){.nf-arbol-2{display:none}.nf-arbol{height:min(56vh,500px)}}
+@media (max-width:720px){body.temporada .contenido{padding-bottom:300px}.nf-arbol{left:50%;transform:translateX(-50%);height:290px}.nf-logo{width:140vw;top:48%}}
